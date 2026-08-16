@@ -36,6 +36,7 @@ api-connect/
 ├── .gitignore                     # Arquivos ignorados pelo Git
 ├── package.json                   # Manifesto de dependências e scripts
 └── server.js                      # Ponto de entrada (Entry Point) da aplicação
+```
 
 ## Passo a Passo para Execução Local
 **Pré-requisitos**
