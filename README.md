@@ -75,3 +75,62 @@ Se tudo estiver correto, você verá a confirmação no terminal:
 Servidor rodando com sucesso na porta 3000 🚀
 
 A API estará pronta para receber requisições em: http://localhost:3000
+
+---
+## Documentação das Rotas da API
+Todas as requisições devem utilizar o prefixo /api.
+```text
+Método,Endpoint,Descrição,Status de Sucesso,Status de Erro
+GET,/api/usuarios,Retorna a lista de todos os usuários cadastrados,200 OK,-
+GET,/api/usuarios/:id,Busca um usuário específico pelo ID,200 OK,400 Bad Request / 404 Not Found
+POST,/api/usuarios,Cadastra um novo usuário,201 Created,400 Bad Request
+PUT,/api/usuarios/:id,Atualiza os dados de um usuário existente,200 OK,400 Bad Request / 404 Not Found
+DELETE,/api/usuarios/:id,Remove um usuário pelo ID,200 OK,400 Bad Request / 404 Not Found
+```
+---
+
+## Exemplos de Requisições e Respostas
+
+1. Cadastro de Usuário (POST /api/usuarios)
+Body (JSON enviado):
+```text
+{
+  "nome": "Lucas Silva",
+  "email": "lucas.silva@exemplo.com"
+}
+```
+**Resposta de Sucesso (201 Created):**
+
+---
+
+```text
+{
+  "success": true,
+  "message": "Usuário cadastrado com sucesso.",
+  "data": {
+    "id": 3,
+    "nome": "Lucas Silva",
+    "email": "lucas.silva@exemplo.com"
+  }
+}
+```
+**Resposta de Erro de Validação (400 Bad Request):**
+
+---
+
+```text
+{
+  "success": false,
+  "error": "O campo \"email\" é obrigatório e deve conter um endereço de e-mail válido."
+}
+```
+---
+ 
+ 2. Busca por ID Inexistente (GET /api/usuarios/999)
+
+**Resposta (404 Not Found):**
+ ```text
+{
+  "error": "Usuário não encontrado."
+}
+```
