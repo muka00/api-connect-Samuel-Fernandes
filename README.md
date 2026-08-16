@@ -80,12 +80,14 @@ A API estará pronta para receber requisições em: http://localhost:3000
 ## Documentação das Rotas da API
 Todas as requisições devem utilizar o prefixo /api.
 ```text
-Método,Endpoint,Descrição,Status de Sucesso,Status de Erro
-GET,/api/usuarios,Retorna a lista de todos os usuários cadastrados,200 OK,-
-GET,/api/usuarios/:id,Busca um usuário específico pelo ID,200 OK,400 Bad Request / 404 Not Found
-POST,/api/usuarios,Cadastra um novo usuário,201 Created,400 Bad Request
-PUT,/api/usuarios/:id,Atualiza os dados de um usuário existente,200 OK,400 Bad Request / 404 Not Found
-DELETE,/api/usuarios/:id,Remove um usuário pelo ID,200 OK,400 Bad Request / 404 Not Found
+| Método | Endpoint            | Descrição                                    | Status de Sucesso | Status de Erro                     |
+|--------|---------------------|----------------------------------------------|-------------------|------------------------------------|
+| GET    | /api/usuarios       | Retorna a lista de todos os usuários         | 200 OK            | -                                  |
+| GET    | /api/usuarios/:id   | Busca um usuário específico pelo ID          | 200 OK            | 400 Bad Request / 404 Not Found    |
+| POST   | /api/usuarios       | Cadastra um novo usuário                     | 201 Created       | 400 Bad Request                    |
+| PUT    | /api/usuarios/:id   | Atualiza os dados de um usuário existente    | 200 OK            | 400 Bad Request / 404 Not Found    |
+| DELETE | /api/usuarios/:id   | Remove um usuário pelo ID                    | 200 OK            | 400 Bad Request / 404 Not Found    |
+
 ```
 ---
 
